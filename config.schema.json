@@ -1,0 +1,32 @@
+{
+  "schema": {
+    "type": "object",
+    "properties": {
+      "accessToken": {
+        "title": "Access Token",
+        "type": "string",
+        "format": "password",
+        "required": true,
+        "advanced": true,
+        "helpUrl": "https://developers.google.com/nest/device-access/get-started",
+        "description": "OAuth2 access token with the sdm.service scope; it expires about hourly."
+      },
+      "projectId": {
+        "title": "Project ID",
+        "type": "string",
+        "required": true,
+        "advanced": true,
+        "helpUrl": "https://console.nest.google.com/device-access",
+        "description": "Device Access project ID for the SDM API."
+      },
+      "pollInterval": {
+        "title": "Poll Interval (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 10,
+        "advanced": true,
+        "description": "How often to poll the SDM API, in seconds."
+      }
+    }
+  }
+}

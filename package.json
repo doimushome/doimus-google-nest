@@ -1,0 +1,22 @@
+{
+  "name": "doimus-google-nest",
+  "version": "0.0.3",
+  "description": "Doimus plugin for Google Nest devices via SDM API",
+  "license": "MIT",
+  "author": "Matteo Crippa",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "doimus": {
+    "type": "native",
+    "test_action": "testConfig"
+  },
+  "dependencies": {},
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/doimushome/doimus-google-nest.git"
+  },
+  "bugs": "https://github.com/doimushome/doimus-google-nest/issues",
+  "homepage": "https://github.com/doimushome/doimus-google-nest#readme"
+}
