@@ -91,19 +91,17 @@ function makeDeviceId(rawId) {
   return "nest-" + rawId.replace(/[^a-zA-Z0-9_-]/g, "-").toLowerCase();
 }
 
+const CAMERA_INFO = {
+  class: "camera",
+  caps: ["motion", "doorbell", "person"],
+};
 const DEVICE_INFO = {
   "SDM.DEVICES.TYPES.THERMOSTAT": {
     class: "thermostat",
     caps: ["temperature", "target_temp", "heating_state", "heating_mode", "humidity"],
   },
-  "SDM.DEVICES.TYPES.CAMERA": {
-    class: "camera",
-    caps: ["motion", "doorbell", "person"],
-  },
-  "SDM.DEVICES.TYPES.DOORBELL": {
-    class: "camera",
-    caps: ["motion", "doorbell", "person"],
-  },
+  "SDM.DEVICES.TYPES.CAMERA": CAMERA_INFO,
+  "SDM.DEVICES.TYPES.DOORBELL": CAMERA_INFO,
 };
 const DEFAULT_DEVICE_INFO = {
   class: "sensor",
@@ -125,8 +123,7 @@ function deviceClass(device) {
 }
 
 function getDeviceName(device, sdmType) {
-  const room = device.parentRelations && device.parentRelations[0];
-  const roomName = room ? room.displayName : null;
+  const roomName = device.parentRelations?.[0]?.displayName;
   const typeLabel = String(sdmType).replace(/_/g, " ");
   const label = typeLabel.charAt(0).toUpperCase() + typeLabel.slice(1);
   return roomName ? roomName + " " + label : "Nest " + label;
@@ -212,20 +209,17 @@ function extractDeviceState(sdmType, traits) {
         : 0;
   }
 
-  if (sdmType === "camera") {
+  if (sdmType === "camera" || sdmType === "sensor") {
     const motion = traits["sdm.devices.traits.CameraMotion"];
     state.motion = !!(motion && motion.event);
+  }
 
+  if (sdmType === "camera") {
     const person = traits["sdm.devices.traits.CameraPerson"];
     state.person = !!(person && person.event);
 
     const doorbell = traits["sdm.devices.traits.DoorbellChime"];
     state.doorbell = !!(doorbell && doorbell.event);
-  }
-
-  if (sdmType === "sensor") {
-    const motion = traits["sdm.devices.traits.CameraMotion"];
-    state.motion = !!(motion && motion.event);
   }
 
   return state;
